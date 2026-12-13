@@ -4,35 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="देखो इंडिया न्यूज़ पर बिहार के जिलों, देश, राजनीति, खेल और शिक्षा की प्रकाशित खबरें पढ़ें।">
+<link rel="icon" type="image/jpeg" href="assets/dekho-india-news-logo.jpg">
 <title>देखो इंडिया न्यूज़ | बिहार और देश की खबरें</title>
 <style>
-:root{color-scheme:light;--ink:#101d32;--muted:#546074;--red:#ad1426;--line:#dce2eb;--paper:#fff;--wash:#f4f6fa}
+:root{color-scheme:light;--ink:#1e2b53;--muted:#546074;--accent:#235caa;--line:#dce2eb;--paper:#fff;--wash:#f4f6fa}
 *{box-sizing:border-box}
 body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
 a{color:inherit} button,input,select{font:inherit} button,a,input,select{outline-offset:4px}
 .wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
 .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.75rem;z-index:1}.skip:focus{top:1rem}
-.masthead{background:white;border-top:5px solid var(--red)}
+.masthead{background:white;border-top:5px solid var(--accent)}
 .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:24px}
-.brand{text-decoration:none;display:inline-block;font-weight:900;line-height:1.15;font-size:clamp(1.6rem,5vw,3.1rem)}
-.brand span{color:var(--red)}.brand small{display:block;font-size:.72rem;letter-spacing:.22em;margin-top:9px}
+.brand{display:block;width:min(350px,100%)}
+.brand-mark{display:block;aspect-ratio:3.45;overflow:hidden;background:#1e2b53;border-radius:5px}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
+.footer-brand{display:block;width:160px}
 time,.meta{color:var(--muted);font-size:.9rem}
 nav{background:var(--ink);color:white}nav .wrap{display:flex;gap:3px;flex-wrap:wrap;padding-block:6px}
 nav button{border:0;background:transparent;color:inherit;padding:8px 12px;cursor:pointer;font-weight:650;border-radius:4px}
-nav button:hover,nav button[aria-pressed=true]{background:var(--red)}
+nav button:hover,nav button[aria-pressed=true]{background:var(--accent)}
 .update{background:white;border-bottom:1px solid var(--line)}.update .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
-.update strong{background:var(--red);color:white;padding:4px 10px;border-radius:3px;white-space:nowrap;font-size:.85rem}
+.update strong{background:var(--accent);color:white;padding:4px 10px;border-radius:3px;white-space:nowrap;font-size:.85rem}
 main{padding-block:30px 44px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,305px);gap:28px;align-items:start}
 h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3{line-height:1.35;overflow-wrap:anywhere}
-.section-title{border-bottom:3px solid var(--red);padding-bottom:10px}
+.section-title{border-bottom:3px solid var(--accent);padding-bottom:10px}
 .card{background:white;border:1px solid var(--line);border-radius:10px;padding:clamp(17px,3vw,28px);overflow-wrap:anywhere}
 .empty{background:linear-gradient(125deg,#101d32,#263b56);color:white;border:0;padding-block:46px}.empty p{margin:0;color:#e5edf8}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.items .empty,.items .feature{grid-column:1/-1}
 .feature h2{font-size:clamp(1.5rem,4vw,2.2rem)}.card img{width:100%;object-fit:cover;aspect-ratio:16/9;border-radius:6px;margin-bottom:10px}
-.meta{margin-bottom:9px}.more{color:var(--red);font-weight:750}.body{white-space:pre-wrap}
+.meta{margin-bottom:9px}.more{color:var(--accent);font-weight:750}.body{white-space:pre-wrap}
 aside h2{font-size:1.2rem}label{display:block;font-weight:700;margin:.65rem 0 .25rem}
 input,select{display:block;width:100%;min-width:0;border:1px solid #9caabd;border-radius:5px;background:white;color:var(--ink);padding:.55rem}
-.action{border:1px solid var(--red);border-radius:5px;background:white;color:var(--red);padding:.45rem .75rem;font-weight:700;cursor:pointer;margin-top:12px}
+.action{border:1px solid var(--accent);border-radius:5px;background:white;color:var(--accent);padding:.45rem .75rem;font-weight:700;cursor:pointer;margin-top:12px}
 .count{color:var(--muted);min-height:1.4em;margin:0 0 .65rem}.count:empty{display:none}
 footer{background:var(--ink);color:white;padding-block:25px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:.35em}
@@ -43,7 +46,7 @@ footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;f
 <body id="top">
 <a class="skip" href="#headlines">खबरों पर जाएँ</a>
 <header class="masthead"><div class="wrap">
-<a class="brand" href="./"><span>देखो इंडिया</span> न्यूज़<small>DEKHO INDIA NEWS</small></a>
+<a class="brand" href="./"><span class="brand-mark"><img src="assets/dekho-india-news-logo.jpg" width="960" height="960" alt="Dekho India News — होम"></span></a>
 <time id="today"></time>
 </div></header>
 <nav aria-label="समाचार श्रेणियाँ"><div class="wrap" id="categories"></div></nav>
@@ -69,7 +72,7 @@ footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;f
 <details id="privacy"><summary>गोपनीयता</summary><p>खोज और जिला फ़िल्टर आपके ब्राउज़र में काम करते हैं। इस पेज पर खाता बनाने या संपर्क विवरण जमा करने का फ़ॉर्म नहीं है।</p></details>
 </section>
 </main>
-<footer><div class="wrap"><strong>© देखो इंडिया न्यूज़</strong><div><a href="#about">हमारे बारे में</a><a href="#contact">संपर्क</a><a href="#privacy">गोपनीयता</a><a href="#top">ऊपर जाएँ ↑</a></div></div></footer>
+<footer><div class="wrap"><a class="footer-brand" href="./"><span class="brand-mark"><img src="assets/dekho-india-news-logo.jpg" width="960" height="960" alt="Dekho India News — होम"></span></a><div><a href="#about">हमारे बारे में</a><a href="#contact">संपर्क</a><a href="#privacy">गोपनीयता</a><a href="#top">ऊपर जाएँ ↑</a></div></div></footer>
 <script>
 'use strict';
 const categories = ['होम','बिहार','देश','विदेश','राजनीति','खेल','मनोरंजन','व्यापार','शिक्षा'];

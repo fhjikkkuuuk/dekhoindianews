@@ -34,7 +34,7 @@ h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3{line-height:1.35;overflow-wrap:anywhere}
 .feature h2{font-size:clamp(1.5rem,4vw,2.2rem)}.card img{width:100%;object-fit:cover;aspect-ratio:16/9;border-radius:6px;margin-bottom:10px}
 .meta{margin-bottom:9px}.more{color:var(--accent);font-weight:750}.body{white-space:pre-wrap}
 
-.count{color:var(--muted);min-height:1.4em;margin:0 0 .65rem}.count:empty{display:none}
+
 footer{background:var(--ink);color:white;padding-block:25px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:.35em}
 @media(max-width:760px){.masthead .wrap{padding-block:16px;align-items:flex-start;flex-direction:column;gap:6px}nav button{padding:6px 9px}main{padding-block:18px 30px}}
@@ -62,7 +62,6 @@ footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;f
 <main class="wrap">
 <section aria-labelledby="headlines">
 <h1 class="section-title" id="headlines" tabindex="-1">ताज़ा खबरें</h1>
-<p id="count" class="count" role="status"></p>
 <div class="items" id="stories"><p>खबरें लोड हो रही हैं…</p></div>
 <noscript>खबरें देखने के लिए JavaScript चालू करें।</noscript>
 </section>
@@ -153,7 +152,6 @@ function render() {
   const filtered = items.filter(item => category === 'होम' || item.category === category);
   for (const button of byId('categories').children) button.setAttribute('aria-pressed', String(button.textContent === category));
   byId('headlines').textContent = article ? 'पूरी खबर' : category === 'होम' ? 'ताज़ा खबरें' : category;
-  byId('count').textContent = state === 'ready' && !article && filtered.length ? filtered.length.toLocaleString('hi-IN') + ' खबरें' : '';
   stories.replaceChildren();
   if (article) {
     stories.append(storyCard(article,true,true),link('← खबरों पर वापस जाएँ','#headlines'));

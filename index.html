@@ -205,7 +205,8 @@ function followHash() {
 }
 window.addEventListener('hashchange',followHash);
 followHash();
-fetch('news.json').then(response => {
+const feedVersion = Math.floor(Date.now() / 60000);
+fetch('news.json?v=' + feedVersion, {cache:'no-cache'}).then(response => {
   if (!response.ok) throw new Error('News feed unavailable');
   return response.json();
 }).then(data => {

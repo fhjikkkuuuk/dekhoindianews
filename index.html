@@ -55,7 +55,52 @@ footer a{margin-inline-end:12px}details{margin-top:12px}summary{cursor:pointer;f
 .social-links a:focus-visible{outline:2px solid #5096ff}.social-links a:hover{filter:brightness(.88)}
 .social-links svg{width:23px;height:23px}.facebook{background:#1763c6}.youtube{background:#bf101e}.instagram{background:#a52772}
 .contact-email{overflow-wrap:anywhere}
-.topics{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin-bottom:1rem}</style>
+.topics{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
+/* Front page */
+:root{--ink:#13233c;--muted:#526172;--accent:#a71f2d;--line:#dbe1e7;--wash:#f3f5f7}
+.wrap{width:min(1320px,calc(100% - 48px))}
+.masthead{border-top:4px solid var(--accent)}
+.masthead .wrap{padding-block:17px;flex-direction:row;align-items:center}
+.brand{width:min(290px,54vw)}.masthead-tools time{font-weight:650}
+.masthead-tools .social-links a{width:36px;height:36px}.masthead-tools .social-links svg{width:19px;height:19px}
+nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px}
+nav button{white-space:nowrap;flex-shrink:0}
+.update .wrap{min-width:0;padding-block:9px}.update #update{min-width:0;overflow-wrap:anywhere}
+.update .more{color:var(--ink);text-decoration:none}.update .more:hover{text-decoration:underline}
+main{padding-top:24px}.section-title{font-size:clamp(1.42rem,3vw,2rem);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:9px}
+#headlines+p{font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.topics{gap:6px 15px;margin-bottom:16px;font-size:.9rem}.topics a{color:#254262;text-underline-offset:3px}
+.items.front-page{display:block}
+.front-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(235px,1fr);gap:16px;align-items:start}
+.front-lead,.front-support{min-width:0}.front-support{display:grid;gap:14px}
+.front-page .card{padding:0;overflow:hidden;border-radius:6px}
+.front-page .card img{display:block;margin:0;border-radius:0;background:#e4e9ef}
+.front-lead .card img{aspect-ratio:16/9}
+.front-page .story-copy{padding:13px 15px 16px}
+.front-lead .story-copy{padding:17px 19px 19px}
+.front-page .meta{font-size:.78rem;color:#8d2434;font-weight:750;margin-bottom:6px}
+.front-page .card h2,.front-page .card h3{font-size:1.1rem;margin-bottom:.45em}
+.front-lead .card h2{font-size:clamp(1.48rem,2.5vw,2.25rem)}
+.front-page .card h2 a,.front-page .card h3 a{color:var(--ink);text-decoration:none}
+.front-page .card h2 a:hover,.front-page .card h3 a:hover{color:var(--accent);text-decoration:underline}
+.front-page .card p:not(.meta){color:var(--muted);font-size:.93rem}
+.front-support .story-copy > p:not(.meta),.front-support .story-copy > a{display:none}
+.latest-panel{background:white;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:5px;padding:14px 16px}
+.latest-panel h2,.news-section h2{font-size:1.26rem;margin-bottom:9px}
+.latest-panel ul{list-style:none;padding:0;margin:0}
+.latest-panel li{padding:10px 0;border-bottom:1px solid var(--line)}
+.latest-panel li:last-child{border-bottom:0;padding-bottom:3px}
+.latest-panel li a{display:block;font-weight:750;line-height:1.42;text-decoration:none}
+.latest-panel li a:hover{text-decoration:underline;color:var(--accent)}
+.latest-panel .meta{display:block;margin-bottom:3px}
+.news-section{margin-top:28px;border-top:3px solid var(--ink)}
+.news-section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.news-section-header h2{margin:0}
+.news-section-header button{background:transparent;border:0;color:var(--accent);cursor:pointer;font-weight:750;text-align:right}
+.news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.front-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.latest-panel{grid-column:1/-1}.latest-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.masthead .wrap{flex-wrap:wrap;gap:9px}.masthead-tools{column-gap:10px}.masthead-tools time{font-size:.76rem}.masthead-tools .social-links a{width:32px;height:32px}.front-layout{grid-template-columns:minmax(0,1fr);gap:12px}.front-support{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.front-support .story-copy{padding:10px}.front-support .card h2{font-size:1rem}.latest-panel ul{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#headlines">खबरों पर जाएँ</a>
@@ -139,7 +184,7 @@ function link(label, href) {
   return a;
 }
 
-function storyCard(item, full, first) {
+function storyCard(item, full, first, headingTag = 'h2') {
   const card = element('article', '', first ? 'card feature' : 'card');
   if (typeof item.image === 'string' && item.image.trim()) {
     try {
@@ -154,21 +199,71 @@ function storyCard(item, full, first) {
       }
     } catch {}
   }
-  card.append(element('p', [item.category,item.district,item.date].filter(Boolean).join(' · '), 'meta'));
-  const heading = element('h2');
+  const copy = element('div', '', 'story-copy');
+  copy.append(element('p', [item.category,item.district,item.date].filter(Boolean).join(' · '), 'meta'));
+  const heading = element(headingTag);
   heading.append(full ? document.createTextNode(item.title) : link(item.title, articleUrl(item)));
   const summary = typeof item.summary === 'string' && item.summary.trim() ? item.summary : Array.from(item.body).slice(0,150).join('') + (Array.from(item.body).length > 150 ? '…' : '');
-  card.append(heading,element('p',full ? item.body : summary,full ? 'body' : ''));
+  copy.append(heading,element('p',full ? item.body : summary,full ? 'body' : ''));
   if (full) {
     const share = new URL('https://wa.me/');
     share.searchParams.set('text',item.title + ' ' + new URL(articleUrl(item),location.href).href);
-    card.append(link('WhatsApp पर शेयर करें',share.href));
+    copy.append(link('WhatsApp पर शेयर करें',share.href));
   } else {
     const more = link('पूरी खबर पढ़ें →',articleUrl(item));
     more.setAttribute('aria-label',item.title + ' — पूरी खबर पढ़ें');
-    card.append(more);
+    copy.append(more);
   }
+  card.append(copy);
   return card;
+}
+
+
+function renderFrontPage() {
+  const [lead, ...rest] = items;
+  const top = element('div', '', 'front-layout');
+  const leadColumn = element('div', '', 'front-lead');
+  leadColumn.append(storyCard(lead, false, true));
+  top.append(leadColumn);
+
+  const supporting = element('div', '', 'front-support');
+  for (const item of rest.slice(0, 2)) supporting.append(storyCard(item, false, false));
+  if (supporting.childElementCount) top.append(supporting);
+
+  const recent = rest.slice(2, 8);
+  if (recent.length) {
+    const panel = element('section', '', 'latest-panel');
+    const list = element('ul');
+    for (const item of recent) {
+      const row = element('li');
+      const category = element('span', item.category, 'meta');
+      row.append(category, link(item.title, articleUrl(item)));
+      list.append(row);
+    }
+    panel.append(element('h2', 'ताज़ा खबरें'), list);
+    top.append(panel);
+  }
+  stories.append(top);
+
+  const remaining = rest.slice(8);
+  for (const name of categories.slice(1)) {
+    const headlines = remaining.filter(item => item.category === name).slice(0, 4);
+    if (!headlines.length) continue;
+    const section = element('section', '', 'news-section');
+    const header = element('div', '', 'news-section-header');
+    const allButton = element('button', 'सभी ' + name + ' खबरें →');
+    allButton.type = 'button';
+    allButton.addEventListener('click', () => {
+      category = name;
+      showList();
+      byId('headlines').focus();
+    });
+    header.append(element('h2', name), allButton);
+    const grid = element('div', '', 'news-grid');
+    for (const item of headlines) grid.append(storyCard(item, false, false, 'h3'));
+    section.append(header, grid);
+    stories.append(section);
+  }
 }
 
 function render() {
@@ -177,9 +272,13 @@ function render() {
   const filtered = items.filter(item => category === 'होम' || item.category === category);
   for (const button of byId('categories').children) button.setAttribute('aria-pressed', String(button.textContent === category));
   byId('headlines').textContent = article ? 'पूरी खबर' : category === 'होम' ? 'देखो इंडिया न्यूज़ की ताज़ा खबरें' : category;
+  const frontPage = !article && category === 'होम' && filtered.length > 0;
+  stories.classList.toggle('front-page', frontPage);
   stories.replaceChildren();
   if (article) {
     stories.append(storyCard(article,true,true),link('← खबरों पर वापस जाएँ','#headlines'));
+  } else if (frontPage) {
+    renderFrontPage();
   } else if (filtered.length) {
     stories.append(...filtered.map((item,index) => storyCard(item,false,index === 0)));
   } else {

@@ -416,7 +416,7 @@ function storyCard(item, full, first, headingTag = 'h2') {
   const heading = element(headingTag);
   heading.append(full ? document.createTextNode(item.title) : link(item.title, articleUrl(item)));
   const summary = typeof item.summary === 'string' && item.summary.trim() ? item.summary : Array.from(item.body).slice(0,150).join('') + (Array.from(item.body).length > 150 ? '…' : '');
-  copy.append(heading,element('p',full ? item.body : summary,full ? 'body' : ''));
+  copy.append(heading,element('p',full ? item.body.replace(/(?:^|\n\n)सूचना स्रोत\n[^\n]+(?:\n(?!\n)[^\n]+)*(?=\n\n|$)/gu, '').trim() : summary,full ? 'body' : ''));
   if (full) {
     const share = new URL('https://wa.me/');
     share.searchParams.set('text',item.title + ' ' + new URL(articleUrl(item),location.href).href);

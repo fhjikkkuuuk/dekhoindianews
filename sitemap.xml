@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dekhoindianews.com/</loc><lastmod>2026-12-15</lastmod></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dekhoindianews.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://dekhoindianews.com/news/patna-2nd-open-invitational-karate-championship-2026/</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://dekhoindianews.com/assets/patna-karate-2026.webp</image:loc></image:image></url>
   <url><loc>https://dekhoindianews.com/bihar/patna/paliganj-two-children-death/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://dekhoindianews.com/bihar/patna/bakhtiyarpur-karnauti-theft/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://dekhoindianews.com/bihar/rohtas/bikramganj-double-murder/</loc><lastmod>2026-12-14</lastmod></url>

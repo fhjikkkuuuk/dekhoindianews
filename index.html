@@ -116,7 +116,7 @@ main{padding-top:24px}.section-title{font-size:clamp(1.42rem,3vw,2rem);border-bo
 <a href="https://www.instagram.com/dekho_india_news?fqnt=dTZnYXJzM25rbTNk" aria-label="Instagram पर देखो इंडिया न्यूज़" class="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
 </div></div>
 </div></header>
-<nav aria-label="समाचार श्रेणियाँ"><div class="wrap" id="categories"></div></nav>
+<nav aria-label="समाचार श्रेणियाँ"><div class="wrap" id="categories"><a href="/" data-category="होम">होम</a><a href="/bihar/" data-category="बिहार">बिहार</a><a href="/india-world/" data-category="देश">देश</a><a href="/india-world/" data-category="विदेश">विदेश</a><a href="/politics/" data-category="राजनीति">राजनीति</a><a href="/sports/" data-category="खेल">खेल</a><a href="/entertainment/" data-category="मनोरंजन">मनोरंजन</a><a href="/business/" data-category="व्यापार">व्यापार</a><a href="/education/" data-category="शिक्षा">शिक्षा</a></div></nav>
 <div class="update"><div class="wrap"><strong>ताज़ा अपडेट</strong><span id="update">खबरें लोड हो रही हैं…</span></div></div>
 <main class="wrap">
 <section aria-labelledby="headlines">
@@ -194,6 +194,7 @@ main{padding-top:24px}.section-title{font-size:clamp(1.42rem,3vw,2rem);border-bo
 </div><a class="contact-email" href="mailto:dekho.indiaq2@gmail.com">dekho.indiaq2@gmail.com</a></div></footer>
 <script>
 'use strict';
+const categoryUrls = {"होम":"/","बिहार":"/bihar/","देश":"/india-world/","विदेश":"/india-world/","राजनीति":"/politics/","खेल":"/sports/","मनोरंजन":"/entertainment/","व्यापार":"/business/","शिक्षा":"/education/"};
 const categories = ['होम','बिहार','देश','विदेश','राजनीति','खेल','मनोरंजन','व्यापार','शिक्षा'];
 const byId = id => document.getElementById(id);
 const stories = byId('stories');
@@ -473,14 +474,7 @@ function renderFrontPage() {
     if (!headlines.length) continue;
     const section = element('section', '', 'news-section');
     const header = element('div', '', 'news-section-header');
-    const allButton = element('button', 'सभी ' + name + ' खबरें →');
-    allButton.type = 'button';
-    allButton.addEventListener('click', () => {
-      category = name;
-      showList();
-      byId('headlines').focus();
-    });
-    header.append(element('h2', name), allButton);
+    header.append(element('h2', name), link('सभी ' + name + ' खबरें →', categoryUrls[name]));
     const grid = element('div', '', 'news-grid');
     for (const item of headlines) grid.append(storyCard(item, false, false, 'h3'));
     section.append(header, grid);
@@ -490,8 +484,11 @@ function renderFrontPage() {
 
 function render() {
   const hash = location.hash;
-  if(hash==='#khabar-patna-2nd-open-invitational-karate-championship-2026'){location.replace('/news/patna-2nd-open-invitational-karate-championship-2026/');return;}
   const article = items.find(item => articleAnchor(item) === hash);
+  if (article && articlePages.has(article.id)) {
+    location.replace(articlePages.get(article.id));
+    return;
+  }
   const filtered = items.filter(item => category === 'होम' || item.category === category);
   for (const button of byId('categories').children) button.setAttribute('aria-pressed', String(button.textContent === category));
   byId('headlines').textContent = article ? 'पूरी खबर' : category === 'होम' ? 'देखो इंडिया न्यूज़ की ताज़ा खबरें' : category;
@@ -521,11 +518,13 @@ function showList() {
   render();
 }
 
-for (const name of categories) {
-  const button = element('button',name);
-  button.type = 'button';
-  button.addEventListener('click',() => { category = name; showList(); });
-  byId('categories').append(button);
+for (const anchor of byId('categories').children) {
+  anchor.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    category = anchor.dataset.category;
+    showList();
+  });
 }
 byId('today').textContent = new Date().toLocaleDateString('hi-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'});
 byId('today').dateTime = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date());
@@ -537,11 +536,27 @@ function followHash() {
 }
 window.addEventListener('hashchange',followHash);
 followHash();
+async function loadArticleLinks() {
+  try {
+    const response = await fetch('/sitemap.xml', {cache:'no-cache'});
+    if (!response.ok) return;
+    const sitemap = new DOMParser().parseFromString(await response.text(), 'application/xml');
+    for (const location of sitemap.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc')) {
+      const url = new URL(location.textContent.trim(), window.location.origin);
+      const match = /^\/news\/([a-z0-9-]+)\/$/.exec(url.pathname);
+      if (url.origin === window.location.origin && match) articlePages.set(match[1], url.pathname);
+    }
+  } catch {
+    // Existing article links remain available when the sitemap cannot be loaded.
+  }
+}
+
 const feedVersion = Math.floor(Date.now() / 60000);
-fetch('news.json?v=' + feedVersion, {cache:'no-cache'}).then(response => {
+const feed = fetch('news.json?v=' + feedVersion, {cache:'no-cache'}).then(response => {
   if (!response.ok) throw new Error('News feed unavailable');
   return response.json();
-}).then(data => {
+});
+Promise.all([feed, loadArticleLinks()]).then(([data]) => {
   items = normalize(data);
   state = 'ready';
   byId('update').replaceChildren(items.length ? link(items[0].title,articleUrl(items[0])) : 'अभी कोई खबर प्रकाशित नहीं हुई है।');
